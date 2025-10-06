@@ -14,18 +14,21 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f8fdf8; /* Very light green tint instead of pure white */
             min-height: 100vh;
+            max-width: 120rem;
+            margin: 0 auto;
             padding: 20px;
         }
 
         .header {
-            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c3a 100%); /* Forest greens */
             color: white;
             padding: 30px;
             text-align: center;
             margin-bottom: 20px;
             border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(74, 124, 58, 0.2);
         }
 
         .header h1 {
@@ -47,23 +50,26 @@
         }
 
         .plant-tab {
-            background: #f8f9fa;
+            background: #e8f4e8; /* Light eco-green */
             padding: 15px 25px;
             border-radius: 8px;
             cursor: pointer;
             border: 2px solid transparent;
             transition: all 0.3s ease;
             font-weight: 600;
+            color: #2d5016; /* Dark forest green text */
         }
 
         .plant-tab:hover {
-            background: #e9ecef;
+            background: #d4e8d4;
+            border-color: #4a7c3a;
         }
 
         .plant-tab.active {
-            background: #3498db;
+            background: #4a7c3a; /* Medium forest green */
             color: white;
-            border-color: #2980b9;
+            border-color: #2d5016;
+            box-shadow: 0 2px 8px rgba(74, 124, 58, 0.3);
         }
 
         .plant-content {
@@ -82,17 +88,18 @@
         }
 
         .metric-card {
-            background: #f8f9fa;
+            background: white;
             padding: 20px;
             border-radius: 10px;
-            border-left: 5px solid #3498db;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 5px solid #4a7c3a; /* Forest green accent */
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
             flex: 1;
             min-width: 250px;
+            border: 1px solid #e8f4e8;
         }
 
         .metric-card h3 {
-            color: #2c3e50;
+            color: #2d5016; /* Dark forest green */
             margin-bottom: 15px;
             font-size: 1.2em;
         }
@@ -104,7 +111,7 @@
 
         .metric-card .value {
             font-weight: bold;
-            color: #2c3e50;
+            color: #2d5016; /* Dark forest green */
         }
 
         /* SIMPLE 3-COLUMN GRAPH LAYOUT */
@@ -119,14 +126,15 @@
             background: white;
             padding: 20px;
             border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
             flex: 1;
             min-width: 300px;
+            border: 1px solid #e8f4e8;
         }
 
         .chart-title {
             font-size: 1.2em;
-            color: #2c3e50;
+            color: #2d5016; /* Dark forest green */
             margin-bottom: 15px;
             text-align: center;
             font-weight: 600;
@@ -162,14 +170,15 @@
             background: white;
             padding: 25px;
             border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
             overflow-x: auto;
             width: 100%;
+            border: 1px solid #e8f4e8;
         }
 
         .table-title {
             font-size: 1.4em;
-            color: #2c3e50;
+            color: #2d5016; /* Dark forest green */
             margin-bottom: 20px;
             text-align: center;
             font-weight: 600;
@@ -182,7 +191,7 @@
         }
 
         th {
-            background: linear-gradient(135deg, #3498db, #2980b9);
+            background: linear-gradient(135deg, #4a7c3a, #3a6630); /* Forest greens */
             color: white;
             padding: 15px;
             text-align: left;
@@ -191,23 +200,25 @@
 
         td {
             padding: 12px 15px;
-            border-bottom: 1px solid #e9ecef;
+            border-bottom: 1px solid #e8f4e8; /* Light eco border */
         }
 
         tr:nth-child(even) {
-            background: #f8f9fa;
+            background: #f8fdf8; /* Very light green tint */
         }
 
         tr:hover {
-            background: #e3f2fd;
+            background: #e8f4e8; /* Light eco-green hover */
         }
 
         .actual {
-            background-color: #d4edda !important;
+            background-color: #e8f4e8 !important; /* Light eco-green for actual data */
+            border-left: 4px solid #4a7c3a;
         }
 
         .predicted {
-            background-color: #fff3cd !important;
+            background-color: #fff9e6 !important; /* Light warm yellow for predictions */
+            border-left: 4px solid #e6b400;
         }
 
         .spray-badge {
@@ -218,29 +229,31 @@
         }
 
         .spray-manual {
-            background: #d1ecf1;
-            color: #0c5460;
+            background: #e1f0e1; /* Very light green */
+            color: #2d5016; /* Dark forest green */
+            border: 1px solid #4a7c3a;
         }
 
         .spray-machine {
-            background: #f8d7da;
-            color: #721c24;
+            background: #f0e8e1; /* Light earthy tone */
+            color: #5d4037; /* Earth brown */
+            border: 1px solid #8d6e63;
         }
 
         .loading {
             text-align: center;
             padding: 60px;
             font-size: 1.2em;
-            color: #6c757d;
+            color: #4a7c3a; /* Forest green */
         }
 
         .error {
-            background: #f8d7da;
-            color: #721c24;
+            background: #ffebee;
+            color: #c62828;
             padding: 15px;
             border-radius: 8px;
             margin: 10px 0;
-            border-left: 4px solid #dc3545;
+            border-left: 4px solid #c62828;
         }
 
         /* Simple mobile fix */
@@ -272,8 +285,6 @@
                 flex-direction: column;
             }
         }
-
-    
     </style>
 </head>
 <body>
@@ -500,24 +511,43 @@
             
             for (const [metric, info] of Object.entries(modelsInfo)) {
                 const metricName = metric.replace(/([A-Z])/g, ' $1').trim();
-                const manualSlope = info.manual.slope.toFixed(3);
-                const machineSlope = info.machine.slope.toFixed(3);
+                const manualValid = info.manual.valid;
+                const machineValid = info.machine.valid;
                 
-                // Fix division by zero for machine advantage
-                let machineAdvantage;
-                if (Math.abs(manualSlope) < 0.001) {
-                    machineAdvantage = "N/A";
-                } else {
-                    machineAdvantage = ((machineSlope - manualSlope) / manualSlope * 100).toFixed(1) + '%';
+                const manualSlope = manualValid ? info.manual.slope.toFixed(3) : 'N/A';
+                const machineSlope = machineValid ? info.machine.slope.toFixed(3) : 'N/A';
+                
+                const manualDataPoints = info.manual.data_points || 0;
+                const machineDataPoints = info.machine.data_points || 0;
+                
+                // Calculate performance gap only if both are valid
+                let performanceGap = 'N/A';
+                let machineAdvantage = 'N/A';
+                
+                if (manualValid && machineValid) {
+                    performanceGap = (info.machine.slope - info.manual.slope).toFixed(3);
+                    
+                    if (Math.abs(info.manual.slope) > 0.001) {
+                        machineAdvantage = ((info.machine.slope - info.manual.slope) / info.manual.slope * 100).toFixed(1) + '%';
+                    } else {
+                        machineAdvantage = 'N/A';
+                    }
                 }
+                
+                // Data quality indicator
+                const dataQuality = manualValid && machineValid ? '✅' : '⚠️';
                 
                 html += `
                     <div class="metric-card">
-                        <h3>${metricName} Analysis</h3>
+                        <h3>${dataQuality} ${metricName} Analysis</h3>
                         <p><span class="value">Manual Spray:</span> ${manualSlope} units/week</p>
                         <p><span class="value">Machine Spray:</span> ${machineSlope} units/week</p>
-                        <p><span class="value">Performance Gap:</span> ${(machineSlope - manualSlope).toFixed(3)} units/week</p>
+                        <p><span class="value">Performance Gap:</span> ${performanceGap} units/week</p>
                         <p><span class="value">Machine Advantage:</span> ${machineAdvantage}</p>
+                        <p style="color: #6c757d; font-size: 0.8em;">
+                            📊 Data points: Manual (${manualDataPoints}), Machine (${machineDataPoints})
+                            ${metric === 'Chlorophyll' ? '<br>🌱 Chlorophyll measured from Week 2' : ''}
+                        </p>
                     </div>
                 `;
             }
@@ -533,27 +563,26 @@
                 return;
             }
 
-            const chartConfigs = {
-                LeafCount: {
-                    title: 'Leaf Count',
-                    yLabel: 'Number of Leaves',
-                    colorManual: 'rgba(52, 152, 219, 1)',
-                    colorMachine: 'rgba(231, 76, 60, 1)'
-                },
-                Survivability: {
-                    title: 'Survivability',
-                    yLabel: 'Survival Rate (%)',
-                    colorManual: 'rgba(46, 204, 113, 1)',
-                    colorMachine: 'rgba(155, 89, 182, 1)'
-                },
-                Chlorophyll: {
-                    title: 'Chlorophyll',
-                    yLabel: 'Chlorophyll Content',
-                    colorManual: 'rgba(241, 196, 15, 1)',
-                    colorMachine: 'rgba(230, 126, 34, 1)'
-                }
-            };
-
+        const chartConfigs = {
+            LeafCount: {
+                title: 'Leaf Count',
+                yLabel: 'Number of Leaves',
+                colorManual: 'rgba(74, 124, 58, 1)',    // Forest green
+                colorMachine: 'rgba(141, 110, 99, 1)'   // Earth brown
+            },
+            Survivability: {
+                title: 'Survivability',
+                yLabel: 'Survival Rate (%)',
+                colorManual: 'rgba(106, 168, 79, 1)',   // Brighter green
+                colorMachine: 'rgba(93, 64, 55, 1)'     // Darker earth
+            },
+            Chlorophyll: {
+                title: 'Chlorophyll',
+                yLabel: 'Chlorophyll Content',
+                colorManual: 'rgba(129, 199, 132, 1)',  // Light green
+                colorMachine: 'rgba(161, 136, 127, 1)'  // Light earth
+            }
+        };
             for (const [metric, config] of Object.entries(chartConfigs)) {
                 createChart(plantId, metric, config, chartData[metric]);
             }
@@ -586,10 +615,11 @@
                             borderColor: config.colorManual,
                             backgroundColor: config.colorManual,
                             borderWidth: 3,
-                            pointRadius: 6,
-                            pointHoverRadius: 8,
+                            pointRadius: data.manual_actual.map(val => val === null ? 0 : 6),
+                            pointHoverRadius: data.manual_actual.map(val => val === null ? 0 : 8),
                             showLine: true,
-                            tension: 0.2
+                            tension: 0.2,
+                            spanGaps: true
                         },
                         {
                             label: 'Machine Spray (Actual)',
@@ -597,32 +627,49 @@
                             borderColor: config.colorMachine,
                             backgroundColor: config.colorMachine,
                             borderWidth: 3,
-                            pointRadius: 6,
-                            pointHoverRadius: 8,
+                            pointRadius: data.machine_actual.map(val => val === null ? 0 : 6),
+                            pointHoverRadius: data.machine_actual.map(val => val === null ? 0 : 8),
                             showLine: true,
-                            tension: 0.2
+                            tension: 0.2,
+                            spanGaps: true
                         },
                         {
                             label: 'Manual Spray (Predicted)',
-                            data: data.manual.map((val, idx) => data.manual_actual[idx] === null ? val : null),
+                            data: data.manual.map((val, idx) => 
+                                // Only show as prediction if it's week 4-6 OR chlorophyll week 1
+                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) ? val : null
+                            ),
                             borderColor: config.colorManual,
                             backgroundColor: config.colorManual,
                             borderWidth: 2,
                             borderDash: [5, 5],
-                            pointRadius: 4,
-                            pointHoverRadius: 6,
-                            tension: 0.3
+                            pointRadius: data.manual.map((val, idx) => 
+                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) && val !== null ? 4 : 0
+                            ),
+                            pointHoverRadius: data.manual.map((val, idx) => 
+                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) && val !== null ? 6 : 0
+                            ),
+                            tension: 0.3,
+                            spanGaps: true
                         },
                         {
                             label: 'Machine Spray (Predicted)',
-                            data: data.machine.map((val, idx) => data.machine_actual[idx] === null ? val : null),
+                            data: data.machine.map((val, idx) => 
+                                // Only show as prediction if it's week 4-6 OR chlorophyll week 1
+                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) ? val : null
+                            ),
                             borderColor: config.colorMachine,
                             backgroundColor: config.colorMachine,
                             borderWidth: 2,
                             borderDash: [5, 5],
-                            pointRadius: 4,
-                            pointHoverRadius: 6,
-                            tension: 0.3
+                            pointRadius: data.machine.map((val, idx) => 
+                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) && val !== null ? 4 : 0
+                            ),
+                            pointHoverRadius: data.machine.map((val, idx) => 
+                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) && val !== null ? 6 : 0
+                            ),
+                            tension: 0.3,
+                            spanGaps: true
                         }
                     ]
                 },
@@ -636,7 +683,30 @@
                             intersect: false,
                             backgroundColor: 'rgba(0, 0, 0, 0.8)',
                             padding: 12,
-                            cornerRadius: 6
+                            cornerRadius: 6,
+                            filter: function(tooltipItem) {
+                                return tooltipItem.raw !== null;
+                            },
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        // Add indicator for predicted values
+                                        const weekIndex = context.dataIndex;
+                                        const isPredicted = weekIndex >= 3 || 
+                                            (context.dataset.label.includes('Chlorophyll') && weekIndex === 0);
+                                        
+                                        label += context.parsed.y.toFixed(3);
+                                        if (isPredicted) {
+                                            label += ' (predicted)';
+                                        }
+                                    }
+                                    return label;
+                                }
+                            }
                         }
                     },
                     scales: {
@@ -657,7 +727,7 @@
                                 color: '#666',
                                 font: { weight: 'bold' }
                             },
-                            beginAtZero: metric !== 'Chlorophyll'
+                            beginAtZero: true
                         }
                     },
                     interaction: { intersect: false, mode: 'index' },
@@ -665,7 +735,6 @@
                 }
             });
 
-            // Create legend
             createLegend(plantId, metric, config);
         }
 
@@ -709,31 +778,6 @@
                 return;
             }
             
-            // Group data by week and spray type
-            const groupedData = {};
-            
-            ['LeafCount', 'Survivability', 'Chlorophyll'].forEach(metric => {
-                if (predictions.predictions[metric]) {
-                    predictions.predictions[metric].forEach(item => {
-                        const key = `${item.week}-${item.spray_type}`;
-                        if (!groupedData[key]) {
-                            groupedData[key] = {
-                                week: item.week,
-                                spray_type: item.spray_type,
-                                is_actual: item.is_actual
-                            };
-                        }
-                        groupedData[key][metric] = item.predicted_value;
-                    });
-                }
-            });
-
-            // Convert to array and sort
-            const rows = Object.values(groupedData).sort((a, b) => {
-                if (a.week !== b.week) return a.week - b.week;
-                return a.spray_type.localeCompare(b.spray_type);
-            });
-
             let html = `
                 <table>
                     <thead>
@@ -749,37 +793,86 @@
                     <tbody>
             `;
 
-            if (rows.length === 0) {
-                html += `<tr><td colspan="6" style="text-align: center;">No data available</td></tr>`;
-            } else {
-                rows.forEach(row => {
-                    const rowClass = row.is_actual ? 'actual' : 'predicted';
-                    const dataType = row.is_actual ? 'Actual Data' : 'Predicted';
+            for (let week = 1; week <= 6; week++) {
+                for (let sprayType of ['Manual', 'Machine']) {
+                    const leafCountData = predictions.predictions.LeafCount.find(
+                        item => item.week === week && item.spray_type === sprayType
+                    );
+                    const survivabilityData = predictions.predictions.Survivability.find(
+                        item => item.week === week && item.spray_type === sprayType
+                    );
+                    const chlorophyllData = predictions.predictions.Chlorophyll.find(
+                        item => item.week === week && item.spray_type === sprayType
+                    );
+                    
+                    // Determine data types and styling
+                    let rowClass = 'actual';
+                    let overallDataType = 'Actual Data';
+                    let dataTypeColor = '#27ae60';
+                    let tooltip = '';
+                    
+                    if (week >= 4) {
+                        rowClass = 'predicted';
+                        overallDataType = 'Predicted';
+                        dataTypeColor = '#e67e22';
+                        tooltip = 'Future prediction based on linear regression';
+                    } else if (week === 1) {
+                        rowClass = 'predicted';
+                        overallDataType = 'Mixed Data';
+                        dataTypeColor = '#e67e22';
+                        tooltip = 'Leaf Count & Survivability: Actual data<br>Chlorophyll: Estimated from Week 2-3 trend';
+                    }
                     
                     html += `
                         <tr class="${rowClass}">
-                            <td><strong>Week ${row.week}</strong></td>
+                            <td><strong>Week ${week}</strong></td>
                             <td>
-                                <span class="spray-badge spray-${row.spray_type.toLowerCase()}">
-                                    ${row.spray_type}
+                                <span class="spray-badge spray-${sprayType.toLowerCase()}">
+                                    ${sprayType}
                                 </span>
                             </td>
-                            <td>${row.LeafCount?.toFixed(1) || '-'}</td>
-                            <td>${row.Survivability?.toFixed(1) || '-'}</td>
-                            <td>${row.Chlorophyll?.toFixed(3) || '-'}</td>
                             <td>
-                                <span style="font-weight: 600; color: ${row.is_actual ? '#27ae60' : '#e67e22'}">
-                                    ${dataType}
+                                <div style="position: relative;">
+                                    ${leafCountData && leafCountData.value !== null ? leafCountData.value.toFixed(1) : '-'}
+                                    ${week <= 3 ? '' : '<div style="font-size: 0.7em; color: #666;">predicted</div>'}
+                                </div>
+                            </td>
+                            <td>
+                                <div style="position: relative;">
+                                    ${survivabilityData && survivabilityData.value !== null ? survivabilityData.value.toFixed(1) : '-'}
+                                    ${week <= 3 ? '' : '<div style="font-size: 0.7em; color: #666;">predicted</div>'}
+                                </div>
+                            </td>
+                            <td>
+                                <div style="position: relative;">
+                                    ${chlorophyllData && chlorophyllData.value !== null ? chlorophyllData.value.toFixed(3) : '-'}
+                                    ${week === 1 ? 
+                                        '<div style="font-size: 0.7em; color: #e67e22; font-weight: bold;">estimated</div>' : 
+                                        week <= 3 ? '' : '<div style="font-size: 0.7em; color: #666;">predicted</div>'
+                                    }
+                                </div>
+                            </td>
+                            <td>
+                                <span style="font-weight: 600; color: ${dataTypeColor}" 
+                                    title="${tooltip}">
+                                    ${overallDataType}
+                                    ${tooltip ? ' ⓘ' : ''}
                                 </span>
                             </td>
                         </tr>
                     `;
-                });
+                }
             }
 
             html += `
                     </tbody>
                 </table>
+                <div style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 5px; font-size: 0.9em;">
+                    <strong>Data Legend:</strong>
+                    <span style="color: #27ae60;">● Actual</span> | 
+                    <span style="color: #e67e22;">● Predicted</span> | 
+                    <span style="color: #e67e22;">● Estimated Chlorophyll</span> (calculated from Week 2-3 trend)
+                </div>
             `;
 
             container.innerHTML = html;
