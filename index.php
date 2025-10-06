@@ -611,65 +611,110 @@
                     datasets: [
                         {
                             label: 'Manual Spray (Actual)',
-                            data: data.manual_actual,
+                            data: data.manual_actual.map((val, idx) => {
+                                // For chlorophyll, only show actual data from week 2 onwards
+                                if (metric === 'Chlorophyll' && idx === 0) return null;
+                                return idx <= 2 ? val : null;
+                            }),
                             borderColor: config.colorManual,
                             backgroundColor: config.colorManual,
                             borderWidth: 3,
-                            pointRadius: data.manual_actual.map(val => val === null ? 0 : 6),
-                            pointHoverRadius: data.manual_actual.map(val => val === null ? 0 : 8),
+                            pointRadius: data.manual_actual.map((val, idx) => {
+                                // For chlorophyll, no point for week 1
+                                if (metric === 'Chlorophyll' && idx === 0) return 0;
+                                return val === null ? 0 : (idx <= 2 ? 6 : 0);
+                            }),
+                            pointHoverRadius: data.manual_actual.map((val, idx) => {
+                                if (metric === 'Chlorophyll' && idx === 0) return 0;
+                                return val === null ? 0 : (idx <= 2 ? 8 : 0);
+                            }),
                             showLine: true,
                             tension: 0.2,
-                            spanGaps: true
+                            spanGaps: false
                         },
                         {
                             label: 'Machine Spray (Actual)',
-                            data: data.machine_actual,
+                            data: data.machine_actual.map((val, idx) => {
+                                // For chlorophyll, only show actual data from week 2 onwards
+                                if (metric === 'Chlorophyll' && idx === 0) return null;
+                                return idx <= 2 ? val : null;
+                            }),
                             borderColor: config.colorMachine,
                             backgroundColor: config.colorMachine,
                             borderWidth: 3,
-                            pointRadius: data.machine_actual.map(val => val === null ? 0 : 6),
-                            pointHoverRadius: data.machine_actual.map(val => val === null ? 0 : 8),
+                            pointRadius: data.machine_actual.map((val, idx) => {
+                                if (metric === 'Chlorophyll' && idx === 0) return 0;
+                                return val === null ? 0 : (idx <= 2 ? 6 : 0);
+                            }),
+                            pointHoverRadius: data.machine_actual.map((val, idx) => {
+                                if (metric === 'Chlorophyll' && idx === 0) return 0;
+                                return val === null ? 0 : (idx <= 2 ? 8 : 0);
+                            }),
                             showLine: true,
                             tension: 0.2,
-                            spanGaps: true
+                            spanGaps: false
                         },
                         {
                             label: 'Manual Spray (Predicted)',
-                            data: data.manual.map((val, idx) => 
-                                // Only show as prediction if it's week 4-6 OR chlorophyll week 1
-                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) ? val : null
-                            ),
+                            data: data.manual.map((val, idx) => {
+                                // For ALL metrics: show predictions from week 3 onwards
+                                if (idx >= 2) { // Week 3, 4, 5, 6
+                                    return val;
+                                }
+                                // For chlorophyll: show estimated week 1 AND connect to week 2
+                                if (metric === 'Chlorophyll' && idx <= 1) { // Week 1 and 2
+                                    return val;
+                                }
+                                // For other metrics: only show from week 3
+                                return null;
+                            }),
                             borderColor: config.colorManual,
                             backgroundColor: config.colorManual,
                             borderWidth: 2,
-                            borderDash: [5, 5],
-                            pointRadius: data.manual.map((val, idx) => 
-                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) && val !== null ? 4 : 0
-                            ),
-                            pointHoverRadius: data.manual.map((val, idx) => 
-                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) && val !== null ? 6 : 0
-                            ),
+                            borderDash: [5, 5], // Broken/dashed line for ALL prediction data
+                            pointRadius: data.manual.map((val, idx) => {
+                                if (idx >= 2 && val !== null) return 4; // Weeks 3-6
+                                if (metric === 'Chlorophyll' && idx <= 1 && val !== null) return 4; // Chlorophyll weeks 1-2
+                                return 0;
+                            }),
+                            pointHoverRadius: data.manual.map((val, idx) => {
+                                if (idx >= 2 && val !== null) return 6;
+                                if (metric === 'Chlorophyll' && idx <= 1 && val !== null) return 6;
+                                return 0;
+                            }),
                             tension: 0.3,
-                            spanGaps: true
+                            spanGaps: false
                         },
                         {
                             label: 'Machine Spray (Predicted)',
-                            data: data.machine.map((val, idx) => 
-                                // Only show as prediction if it's week 4-6 OR chlorophyll week 1
-                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) ? val : null
-                            ),
+                            data: data.machine.map((val, idx) => {
+                                // For ALL metrics: show predictions from week 3 onwards
+                                if (idx >= 2) { // Week 3, 4, 5, 6
+                                    return val;
+                                }
+                                // For chlorophyll: show estimated week 1 AND connect to week 2
+                                if (metric === 'Chlorophyll' && idx <= 1) { // Week 1 and 2
+                                    return val;
+                                }
+                                // For other metrics: only show from week 3
+                                return null;
+                            }),
                             borderColor: config.colorMachine,
                             backgroundColor: config.colorMachine,
                             borderWidth: 2,
-                            borderDash: [5, 5],
-                            pointRadius: data.machine.map((val, idx) => 
-                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) && val !== null ? 4 : 0
-                            ),
-                            pointHoverRadius: data.machine.map((val, idx) => 
-                                (idx >= 3 || (metric === 'Chlorophyll' && idx === 0)) && val !== null ? 6 : 0
-                            ),
+                            borderDash: [5, 5], // Broken/dashed line for ALL prediction data
+                            pointRadius: data.machine.map((val, idx) => {
+                                if (idx >= 2 && val !== null) return 4; // Weeks 3-6
+                                if (metric === 'Chlorophyll' && idx <= 1 && val !== null) return 4; // Chlorophyll weeks 1-2
+                                return 0;
+                            }),
+                            pointHoverRadius: data.machine.map((val, idx) => {
+                                if (idx >= 2 && val !== null) return 6;
+                                if (metric === 'Chlorophyll' && idx <= 1 && val !== null) return 6;
+                                return 0;
+                            }),
                             tension: 0.3,
-                            spanGaps: true
+                            spanGaps: false
                         }
                     ]
                 },
@@ -694,12 +739,12 @@
                                         label += ': ';
                                     }
                                     if (context.parsed.y !== null) {
-                                        // Add indicator for predicted values
                                         const weekIndex = context.dataIndex;
                                         const isPredicted = weekIndex >= 3 || 
-                                            (context.dataset.label.includes('Chlorophyll') && weekIndex === 0);
+                                            (metric === 'Chlorophyll' && weekIndex <= 1) ||
+                                            context.dataset.label.includes('Predicted');
                                         
-                                        label += context.parsed.y.toFixed(3);
+                                        label += context.parsed.y.toFixed(metric === 'Chlorophyll' ? 3 : 1);
                                         if (isPredicted) {
                                             label += ' (predicted)';
                                         }
